@@ -21,7 +21,8 @@ public class Player : PlayerBaseState
 
     public override void Tick(float deltaTime)
     {
-        throw new System.NotImplementedException();
+        Debug.Log("ahasn");
+        Debug.Log(playerStateMachine.inputReader.moveValue);
     }
 
   
