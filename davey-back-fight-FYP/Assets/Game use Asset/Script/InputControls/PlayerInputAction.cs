@@ -11,6 +11,7 @@ public class PlayerInputAction : MonoBehaviour
 
     public Vector2 MoveValue { get; private set; }
 
+    public bool isRuning {  get; private set; }
 
     private void Awake()
     {
@@ -20,10 +21,14 @@ public class PlayerInputAction : MonoBehaviour
 
     private void OnEnable()
     {
-      
+
+        control.Player.Enable();
         control.Player.Move.performed += OnMove;
         control.Player.Move.canceled += OnMove;
-        control.Player.Enable();
+        control.Player.Sprint.performed += OnSprint;
+        control.Player.Sprint.canceled += OnSprint;
+
+
 
 
     }
@@ -34,6 +39,9 @@ public class PlayerInputAction : MonoBehaviour
         
         control.Player.Move.canceled -= OnMove;
         MoveValue = Vector2.zero;
+        control.Player.Sprint.performed -= OnSprint;
+        control.Player.Sprint.canceled-= OnSprint;
+
         control.Player.Disable();
 
     }
@@ -44,6 +52,11 @@ public class PlayerInputAction : MonoBehaviour
 
         MoveValue = context.ReadValue<Vector2>();
 
+    }
+
+    private void OnSprint(InputAction.CallbackContext context)
+    {
+        isRuning = context.ReadValueAsButton();
     }
 
 

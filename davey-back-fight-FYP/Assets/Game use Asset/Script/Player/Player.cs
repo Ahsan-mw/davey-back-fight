@@ -3,9 +3,14 @@ using UnityEngine;
 
 public class Player : PlayerBaseState
 {
-    public Player(PlayerStateMachine playerStateMachine) : base(playerStateMachine)
+    private float walkingSpeed = 0.6f;
+    private float runingSpeed = 1f;
+
+    public Player(PlayerStateMachine stateMachine) : base(stateMachine)
     {
+
     }
+
 
     public override void Enter()
     {
@@ -17,30 +22,70 @@ public class Player : PlayerBaseState
 
     public override void Tick(float deltaTime)
     {
-        Vector3 movement = MovementAmount();
+        Debug.Log(playerStateMachine.inputReader.MoveValue);
+        Vector3 moveValue = PlayerMovementWithCamera();
 
-        playerStateMachine.characterController.Move(
-            movement * playerStateMachine.moveSpeed * deltaTime
+
+        Debug.Log("Debug delta tim" + deltaTime);
+        Debug.Log(playerStateMachine.moveSpeed);
+        // playerStateMachine.transform.Translate(moveValue * playerStateMachine.FreeLookMoveSpeed * deltaTime);
+
+
+
+        if (playerStateMachine.inputReader.MoveValue == Vector2.zero)
+        {
+
+            // idle antimation
+            playerStateMachine.animator.SetFloat("FreeLookSpeed", 0, 0.1f, deltaTime);
+
+            return;
+        }
+        bool isRuning = playerStateMachine.inputReader.isRuning;
+        float currentSpeed = isRuning ? runingSpeed : walkingSpeed;
+
+
+        playerStateMachine.animator.SetFloat("FreeLookSpeed", currentSpeed, 0.1f, deltaTime);
+
+
+        playerStateMachine.characterController.Move(moveValue * (isRuning ? playerStateMachine.moveSpeed * 2 : playerStateMachine.moveSpeed) * deltaTime);
+
+        Quaternion targetRotation = Quaternion.LookRotation(moveValue);
+
+        //// fix the issue like player rotaion clamp on sudden move 
+        ///lerp the rotaion on slow speed is rotate less  and on high move speed rotate more
+
+
+
+        float rotationSpeed = Mathf.Lerp(
+           playerStateMachine.maxRotationSpeed, playerStateMachine.minRotationSpeed, currentSpeed * Time.deltaTime
+            );
+
+
+
+        playerStateMachine.transform.rotation = Quaternion.RotateTowards(
+            playerStateMachine.transform.rotation,
+            targetRotation,
+            rotationSpeed * deltaTime
         );
     }
 
-    private Vector3 MovementAmount()
+
+
+
+    Vector3 PlayerMovementWithCamera()
     {
+
         Vector3 forward = playerStateMachine.camera.transform.forward;
         Vector3 right = playerStateMachine.camera.transform.right;
-
         forward.y = 0f;
         right.y = 0f;
 
         forward.Normalize();
         right.Normalize();
 
-        Vector2 input = playerStateMachine.inputReader.MoveValue;
+        return forward * playerStateMachine.inputReader.MoveValue.y + right * playerStateMachine.inputReader.MoveValue.x;
 
-        Vector3 move =
-            input.y * forward +
-            input.x * right;
-
-        return move;
     }
+
+
 }
