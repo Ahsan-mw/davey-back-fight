@@ -9,7 +9,9 @@ public class PlayerInputAction : MonoBehaviour
     private Control control;
 
 
-    public Vector2 moveValue; 
+    public Vector2 MoveValue { get; private set; }
+
+
     private void Awake()
     {
         control = new Control(); 
@@ -18,9 +20,10 @@ public class PlayerInputAction : MonoBehaviour
 
     private void OnEnable()
     {
-        control.Player.Enable();
+      
         control.Player.Move.performed += OnMove;
         control.Player.Move.canceled += OnMove;
+        control.Player.Enable();
 
 
     }
@@ -28,9 +31,9 @@ public class PlayerInputAction : MonoBehaviour
 
     private void OnDisable()
     {
-        control.Player.Disable();
+        
         control.Player.Move.canceled -= OnMove;
-        moveValue = Vector2.zero;
+        MoveValue = Vector2.zero;
         control.Player.Disable();
 
     }
@@ -39,7 +42,7 @@ public class PlayerInputAction : MonoBehaviour
 
     {
 
-        moveValue = context.ReadValue<Vector2>();
+        MoveValue = context.ReadValue<Vector2>();
 
     }
 

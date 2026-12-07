@@ -1,29 +1,46 @@
+
 using UnityEngine;
 
 public class Player : PlayerBaseState
-
 {
-    public Player(PlayerStateMachine playerStateMachine):base(playerStateMachine)
+    public Player(PlayerStateMachine playerStateMachine) : base(playerStateMachine)
     {
-
     }
-
 
     public override void Enter()
     {
-        throw new System.NotImplementedException();
     }
 
     public override void Exit()
     {
-        throw new System.NotImplementedException();
     }
 
     public override void Tick(float deltaTime)
     {
-        Debug.Log("ahasn");
-        Debug.Log(playerStateMachine.inputReader.moveValue);
+        Vector3 movement = MovementAmount();
+
+        playerStateMachine.characterController.Move(
+            movement * playerStateMachine.moveSpeed * deltaTime
+        );
     }
 
-  
+    private Vector3 MovementAmount()
+    {
+        Vector3 forward = playerStateMachine.camera.transform.forward;
+        Vector3 right = playerStateMachine.camera.transform.right;
+
+        forward.y = 0f;
+        right.y = 0f;
+
+        forward.Normalize();
+        right.Normalize();
+
+        Vector2 input = playerStateMachine.inputReader.MoveValue;
+
+        Vector3 move =
+            input.y * forward +
+            input.x * right;
+
+        return move;
+    }
 }
