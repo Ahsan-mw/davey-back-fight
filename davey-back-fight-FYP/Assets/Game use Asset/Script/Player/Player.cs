@@ -47,7 +47,6 @@ public class Player : PlayerBaseState
         playerStateMachine.animator.SetFloat("FreeLookSpeed", currentSpeed, 0.1f, deltaTime);
 
 
-        playerStateMachine.characterController.Move(moveValue * (isRuning ? playerStateMachine.moveSpeed * 2 : playerStateMachine.moveSpeed) * deltaTime);
 
         Quaternion targetRotation = Quaternion.LookRotation(moveValue);
 
@@ -67,6 +66,8 @@ public class Player : PlayerBaseState
             targetRotation,
             rotationSpeed * deltaTime
         );
+        playerStateMachine.characterController.Move(moveValue * (isRuning ? playerStateMachine.moveSpeed * 5 : playerStateMachine.moveSpeed) * deltaTime);
+
     }
 
 
