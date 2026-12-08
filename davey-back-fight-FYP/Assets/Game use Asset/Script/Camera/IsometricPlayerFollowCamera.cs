@@ -2,26 +2,35 @@ using UnityEngine;
 
 public class IsometricPlayerFollowCamera : MonoBehaviour
 {
-    [SerializeField] Transform playerPosition;
-    [SerializeField] float followSpeed = 1f;
-    private Vector3 cameraVelocity = Vector3.zero;
+    [SerializeField] private Transform player;
+    [SerializeField] private float smoothSpeed = 5f;
+    [SerializeField] private Vector3 offset;
+    
 
-    void Start()
+    public Transform currentTarget;
+
+    private void LateUpdate()
     {
+        Vector3 targetPosition = currentTarget != null
+            ? currentTarget.position
+            : player.position;
 
+        Vector3 desiredPosition = targetPosition + offset;
+
+        transform.position = Vector3.Lerp(
+            transform.position,
+            desiredPosition,
+            smoothSpeed * Time.deltaTime
+        );
     }
 
-    // Update is called once per frame
-    void LateUpdate()
+    public void FocusTarget(Target target)
     {
-        HandelCameraAction();
-
+        currentTarget = target.transform;
     }
-    void HandelCameraAction()
+
+    public void ResetFocus()
     {
-
-        Vector3 targetPosition = Vector3.SmoothDamp(transform.position, playerPosition.transform.position, ref cameraVelocity, followSpeed);
-        transform.position = targetPosition;
-
+        currentTarget = null;
     }
 }

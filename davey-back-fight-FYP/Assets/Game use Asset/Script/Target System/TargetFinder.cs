@@ -4,6 +4,7 @@ using UnityEngine;
 public class TargetFinder : MonoBehaviour
 {
     public List<Target> targetList = new List<Target>();
+    public Target currentTarget;
     void Start()
     {
         targetList.Clear();
@@ -40,5 +41,24 @@ public class TargetFinder : MonoBehaviour
             targetList.Remove(target);
         }
 
+    }
+
+    public bool SelectCurrentTarget()
+    {
+        if (targetList.Count == 0){ return false; };
+        currentTarget = targetList[0];
+
+
+        return true;
+
+
+
+    }
+
+
+
+    public void CancelTarget()
+    {
+        currentTarget = null;
     }
 }

@@ -14,10 +14,23 @@ public class Player : PlayerBaseState
 
     public override void Enter()
     {
+        
+        playerStateMachine.inputReader.TargetEvent += OnTarget;
     }
 
+    private void OnTarget()
+    {
+        Debug.Log("on target function is called");
+        if(playerStateMachine.targetFinder.SelectCurrentTarget())
+       {
+            playerStateMachine.isometricPlayerFollowCamera.FocusEnemy(playerStateMachine.targetFinder.currentTarget);
+            playerStateMachine.SwitchState(new PlayerTargetingState(playerStateMachine));
+        
+        }
+    }
     public override void Exit()
     {
+        playerStateMachine.inputReader.TargetEvent-= OnTarget;
     }
 
     public override void Tick(float deltaTime)

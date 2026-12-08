@@ -135,7 +135,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &192772105
 Transform:
   m_ObjectHideFlags: 0
@@ -164,8 +164,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 356a705ecf19a1f41a69c2124da1e088, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IsometricPlayerFollowCamera
-  playerPosition: {fileID: 664263800}
-  followSpeed: 0.1
+  player: {fileID: 0}
+  smoothSpeed: 5
+  offset: {x: 0, y: 0, z: 0}
+  currentTarget: {fileID: 0}
 --- !u!1 &319852343
 GameObject:
   m_ObjectHideFlags: 0
@@ -289,11 +291,11 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: -20.6
+  near clip plane: -42.03
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 8.31
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -318,11 +320,11 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalPosition: {x: -11.41, y: 19.93, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1548622155}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &330585547
 MonoBehaviour:
@@ -658,6 +660,7 @@ Transform:
   m_Children:
   - {fileID: 543450653280260022}
   - {fileID: 1085258237}
+  - {fileID: 1154278683}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &664263801
@@ -678,8 +681,8 @@ MonoBehaviour:
   <animator>k__BackingField: {fileID: 919132149608158477}
   playerTransform: {fileID: 543450653280260022}
   <turnSpeed>k__BackingField: 40
-  minRotationSpeed: 848.1
-  maxRotationSpeed: 127.61
+  minRotationSpeed: 500
+  maxRotationSpeed: 400
 --- !u!143 &664263802
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1153,6 +1156,37 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetFinder
   targetList: []
+--- !u!1 &1154278682
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1154278683}
+  m_Layer: 0
+  m_Name: Camera Target
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1154278683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1154278682}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.98, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 664263800}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1205263303
 GameObject:
   m_ObjectHideFlags: 0
@@ -1329,8 +1363,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 330585546}
+  m_Children: []
   m_Father: {fileID: 192772105}
   m_LocalEulerAnglesHint: {x: 30, y: 45, z: 0}
 --- !u!1 &9171100137023140
@@ -4954,6 +4987,7 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 1387175684}
+  - {fileID: 330585546}
   - {fileID: 319852344}
   - {fileID: 664263800}
   - {fileID: 718216525}

@@ -2,6 +2,7 @@ using System;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.GraphicsBuffer;
 
 public class PlayerInputAction : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class PlayerInputAction : MonoBehaviour
 
     public bool isRuning {  get; private set; }
 
+    public event Action TargetEvent;
+    public event Action CanacelEvent; 
     private void Awake()
     {
         control = new Control(); 
@@ -25,6 +28,9 @@ public class PlayerInputAction : MonoBehaviour
         control.Player.Enable();
         control.Player.Move.performed += OnMove;
         control.Player.Move.canceled += OnMove;
+
+        control.Player.Target.performed += OnTarget;
+        control.Player.Cancel.performed += OnCancel;
         control.Player.Sprint.performed += OnSprint;
         control.Player.Sprint.canceled += OnSprint;
 
@@ -41,6 +47,8 @@ public class PlayerInputAction : MonoBehaviour
         MoveValue = Vector2.zero;
         control.Player.Sprint.performed -= OnSprint;
         control.Player.Sprint.canceled-= OnSprint;
+        control.Player.Target.performed -= OnTarget;
+        control.Player.Cancel.performed -= OnCancel;
 
         control.Player.Disable();
 
@@ -57,6 +65,15 @@ public class PlayerInputAction : MonoBehaviour
     private void OnSprint(InputAction.CallbackContext context)
     {
         isRuning = context.ReadValueAsButton();
+    }
+    private void OnTarget(InputAction.CallbackContext context)
+    {
+        TargetEvent?.Invoke();
+    }
+    private void OnCancel(InputAction.CallbackContext context)
+    {
+
+        CanacelEvent?.Invoke();
     }
 
 
