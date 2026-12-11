@@ -6,10 +6,10 @@ A single-player, isometric 3D pirate action-adventure game developed using Unity
 
 | Name                   | Registration ID |
 | ---------------------- | --------------- |
-| Abdul Rehman Asif      | 23-BIMS-F1125   |
-| Ahsan Mushtaq Warraich | 23-BIMS-F1364   |
-| Muhammad Ali Raza      | 23-BIMS-F1164   |
-| Abdullah Fareed        | 23-BIMS-F1038   |
+| Abdul Rehman Asif      | 23-ARID-F1125   |
+| Ahsan Mushtaq Warraich | 23-ARID-F1364   |
+| Muhammad Ali Raza      | 23-ARID-F1164   |
+| Abdullah Fareed        | 23-ARID-F1038   |
 
 **Project Supervisor:** Ms. Zain-ul-Iman
 
